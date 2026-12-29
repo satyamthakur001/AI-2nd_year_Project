@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4A6FA5">
+    <title>Safe School — A safer place starts with being heard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-dark: #365987;
+            --green: #6bcb77;
+            --lav: #a78bfa;
+            --bg: #f7f9fc;
+            --surface: #fff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --line: #e5eaf2;
+            --amber: #f59e0b;
+            --danger: #dc2626;
+            --shadow: 0 12px 35px rgba(30, 55, 90, .08);
+            --radius: 20px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.65
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -.035em
+        }
+
+        h1 {
+            font-weight: 800;
+            letter-spacing: -.055em
+        }
+
+        h2,
+        h3 {
+            font-weight: 750
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 8px;
+            background: #fff;
+            padding: 12px;
+            z-index: 9999
+        }
+
+        .skip-link:focus {
+            left: 8px
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 1000
+        }
+
+        .nav-wrap {
+            min-height: 76px
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), #7f9fca);
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 8px 18px #4a6fa533
+        }
+
+        .brand {
+            font-weight: 800;
+            color: var(--text);
+            font-size: 1.12rem
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font: 500 .7rem 'DM Sans', sans-serif;
+            letter-spacing: .02em
+        }
+
+        .nav-link {
+            font-weight: 700;
+            font-size: .9rem;
+            color: #526176 !important;
+            padding: .65rem .8rem !important;
+            border-radius: 10px
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #eef3fb;
+            color: var(--primary) !important
+        }
+
+        .btn {
+            border-radius: 12px;
+            padding: .72rem 1.05rem;
+            font-weight: 700;
+            transition: .2s;
+            min-height: 44px
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary)
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-1px)
+        }
+
+        .btn-outline-primary {
+            border-color: #c8d5e8;
+            color: var(--primary)
+        }
+
+        .btn-soft {
+            background: #edf3fb;
+            color: var(--primary);
+            border: 1px solid #e1eaf7
+        }
+
+        .btn-soft:hover {
+            background: #dfeafa
+        }
+
+        .quick-exit {
+            position: fixed;
+            right: 16px;
+            top: 90px;
+            z-index: 1100;
+            box-shadow: 0 5px 20px #dc262633;
+            border-radius: 999px;
+            font-size: .82rem;
+            padding: .55rem .85rem;
+            min-height: 40px
+        }
+
+        .hero {
+            padding: 76px 0 58px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 84% 10%, #dfeafa 0, transparent 28%), radial-gradient(circle at 8% 88%, #e4f7e9 0, transparent 25%), linear-gradient(180deg, #fff, #f7f9fc)
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #eaf5ed;
+            color: #267143;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 5vw, 4.8rem);
+            line-height: 1.04;
+            max-width: 780px;
+            margin: 22px 0
+        }
+
+        .hero h1 span {
+            color: var(--primary)
+        }
+
+        .hero-copy {
+            font-size: 1.12rem;
+            color: #59677b;
+            max-width: 620px
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px
+        }
+
+        .trust-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 26px;
+            color: var(--muted);
+            font-size: .86rem
+        }
+
+        .trust-line span {
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .hero-art {
+            min-height: 360px;
+            display: grid;
+            place-items: center;
+            position: relative
+        }
+
+        .orbit {
+            width: min(100%, 390px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e8f0fc, #effaf0);
+            position: relative;
+            display: grid;
+            place-items: center
+        }
+
+        .shield {
+            width: 190px;
+            height: 220px;
+            background: linear-gradient(155deg, #4a6fa5, #7594c2);
+            clip-path: path('M 95 0 C 130 18 155 20 180 26 L 180 108 C 180 157 145 195 95 220 C 45 195 10 157 10 108 L 10 26 C 35 20 60 18 95 0 Z');
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 76px;
+            filter: drop-shadow(0 16px 16px #36598733)
+        }
+
+        .float-card {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #e7edf5;
+            border-radius: 16px;
+            padding: 13px 16px;
+            box-shadow: var(--shadow);
+            font-size: .85rem;
+            font-weight: 700
+        }
+
+        .float-card i {
+            color: #48a66a;
+            font-size: 1.2rem;
+            margin-right: 7px
+        }
+
+        .float-a {
+            top: 14%;
+            left: -1%
+        }
+
+        .float-b {
+            right: -2%;
+            bottom: 18%
+        }
+
+        .float-c {
+            left: 2%;
+            bottom: 7%;
+            font-size: .78rem;
+            color: var(--muted)
+        }
+
+        .section {
+            padding: 74px 0
+        }
+
+        .section-head {
+            max-width: 680px;
+            margin-bottom: 32px
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 1.03rem
+        }
+
+        .section-kicker {
+            font-size: .76rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: .12em
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .feature-card,
+        .panel,
+        .resource-card,
+        .step-card,
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 5px 20px rgba(30, 55, 90, .025)
+        }
+
+        .feature-card {
+            padding: 25px;
+            transition: .22s
+        }
+
+        .feature-card:hover,
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow)
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #edf3fb;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 18px
+        }
+
+        .feature-card:nth-child(2) .icon-box {
+            background: #eaf8ed;
+            color: #32904b
+        }
+
+        .feature-card:nth-child(3) .icon-box {
+            background: #f1edff;
+            color: #7c5ce0
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .section-soft {
+            background: #eef3f9
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .step-card {
+            padding: 23px;
+            position: relative
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            margin-bottom: 18px
+        }
+
+        .step-card p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .cta-band {
+            background: linear-gradient(120deg, #365987, #4a6fa5 65%, #7d9bc5);
+            border-radius: 28px;
+            padding: 44px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px
+        }
+
+        .cta-band p {
+            color: #e4ebf5;
+            margin: 8px 0 0
+        }
+
+        .cta-band .btn {
+            background: #fff;
+            color: var(--primary);
+            border-color: #fff;
+            white-space: nowrap
+        }
+
+        .page-view {
+            display: none;
+            min-height: 70vh;
+            padding: 42px 0 78px
+        }
+
+        .page-view.active {
+            display: block
+        }
+
+        .page-title {
+            margin-bottom: 8px;
+            font-size: clamp(2rem, 4vw, 3rem)
+        }
+
+        .page-intro {
+            color: var(--muted);
+            max-width: 750px;
+            margin-bottom: 28px
+        }
+
+        .panel {
+            padding: 28px
+        }
+
+        .panel h3 {
+            font-size: 1.15rem
+        }
+
+        .form-label {
+            font-weight: 700;
+            font-size: .9rem;
+            margin-bottom: 7px
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dbe3ef;
+            border-radius: 11px;
+            padding: .78rem .9rem;
+            min-height: 48px;
+            background-color: #fff
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #7d9bc5;
+            box-shadow: 0 0 0 .22rem #4a6fa51c
+        }
+
+        .form-text {
+            color: var(--muted)
+        }
+
+        .required {
+            color: var(--danger)
+        }
+
+        .privacy-note {
+            display: flex;
+            gap: 12px;
+            background: #edf7ef;
+            border: 1px solid #d7efdc;
+            padding: 16px;
+            border-radius: 14px;
+            color: #2d6840;
+            font-size: .9rem
+        }
+
+        .privacy-note i {
+            font-size: 1.25rem
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #e7edf5;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 18px 0 24px
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            transition: width .2s
+        }
+
+        .step-pane {
+            display: none
+        }
+
+        .step-pane.active {
+            display: block
+        }
+
+        .form-step-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 4px 0 20px
+        }
+
+        .form-step-title span {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: #edf3fb;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 24px
+        }
+
+        .severity-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px
+        }
+
+        .severity-option {
+            position: relative
+        }
+
+        .severity-option input {
+            position: absolute;
+            opacity: 0
+        }
+
+        .severity-option label {
+            display: block;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: .87rem;
+            font-weight: 700
+        }
+
+        .severity-option input:checked+label {
+            border-color: var(--primary);
+            background: #eef4fc;
+            color: var(--primary);
+            box-shadow: 0 0 0 2px #4a6fa51c
+        }
+
+        .severity-option label small {
+            display: block;
+            font-weight: 500;
+            color: var(--muted)
+        }
+
+        .checkline {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+        .checkline input {
+            margin-top: 6px;
+            min-width: 18px;
+            min-height: 18px
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 35px 18px
+        }
+
+        .success-icon {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #e7f8eb;
+            color: #258243;
+            font-size: 2.4rem;
+            margin: 0 auto 18px
+        }
+
+        .tracking-code {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5fa;
+            border: 1px dashed #b9c9df;
+            padding: 13px 17px;
+            border-radius: 12px;
+            font-weight: 800;
+            letter-spacing: .07em
+        }
+
+        .tracking-timeline {
+            margin-top: 25px;
+            border-left: 2px solid #dfe7f2;
+            padding-left: 22px
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--green);
+            border: 3px solid #e5f7e9;
+            border-radius: 50%;
+            left: -29px;
+            top: 6px
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            margin: 3px 0
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: .76rem;
+            font-weight: 800;
+            background: #fff3d9;
+            color: #9a6200
+        }
+
+        .status-investigating {
+            background: #eaf1ff;
+            color: #355da4
+        }
+
+        .status-resolved {
+            background: #e7f8eb;
+            color: #267943
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px
+        }
+
+        .stat-card {
+            padding: 19px
+        }
+
+        .stat-card .label {
+            font-size: .82rem;
+            color: var(--muted);
+            font-weight: 700
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.4
+        }
+
+        .stat-icon {
+            float: right;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #edf3fb;
+            display: grid;
+            place-items: center;
+            color: var(--primary)
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px
+        }
+
+        .chart-wrap {
+            height: 260px;
+            position: relative
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        .table {
+            --bs-table-bg: transparent;
+            white-space: nowrap
+        }
+
+        .table th {
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--muted);
+            font-weight: 800;
+            border-bottom-color: var(--line)
+        }
+
+        .table td {
+            vertical-align: middle;
+            border-bottom-color: #edf1f6
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px
+        }
+
+        .filter-row .form-control,
+        .filter-row .form-select {
+            max-width: 230px
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .resource-card {
+            overflow: hidden;
+            transition: .2s
+        }
+
+        .resource-art {
+            height: 145px;
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #eaf1fc, #e8f8ed);
+            color: var(--primary)
+        }
+
+        .resource-card:nth-child(3n+2) .resource-art {
+            background: linear-gradient(135deg, #f0eaff, #fdf1df);
+            color: #8a67d9
+        }
+
+        .resource-body {
+            padding: 21px
+        }
+
+        .tag {
+            display: inline-block;
+            border-radius: 999px;
+            background: #edf3fb;
+            color: var(--primary);
+            padding: 4px 9px;
+            font-size: .72rem;
+            font-weight: 800
+        }
+
+        .resource-body p {
+            color: var(--muted);
+            font-size: .91rem
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+            padding: 18px 0
+        }
+
+        .faq-item summary {
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none
+        }
+
+        .faq-item summary:after {
+            content: '+';
+            color: var(--primary);
+            font-size: 1.2rem
+        }
+
+        .faq-item[open] summary:after {
+            content: '−'
+        }
+
+        .faq-item p {
+            color: var(--muted);
+            margin: 12px 0 0
+        }
+
+        .auth-wrap {
+            max-width: 510px;
+            margin: 0 auto
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px
+        }
+
+        .role-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px
+        }
+
+        .role-chip {
+            padding: 7px 11px;
+            background: #f1f5fa;
+            border-radius: 999px;
+            color: #5c6c82;
+            font-size: .8rem;
+            font-weight: 700
+        }
+
+        .article-hero {
+            padding: 28px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #e9f1fc, #e9f8ed);
+            margin-bottom: 22px
+        }
+
+        .alert {
+            border-radius: 12px
+        }
+
+        .footer {
+            background: #16253a;
+            color: #d6dfeb;
+            padding: 54px 0 22px
+        }
+
+        .footer .brand {
+            color: #fff
+        }
+
+        .footer p,
+        .footer a {
+            color: #b6c3d4
+        }
+
+        .footer a:hover {
+            color: #fff
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 20px
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff20;
+            margin-top: 32px;
+            padding-top: 18px;
+            font-size: .83rem;
+            color: #9baac0
+        }
+
+        .toast-container {
+            z-index: 2000
+        }
+
+        .toast {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: var(--shadow)
+        }
+
+        .dark-mode {
+            --bg: #111827;
+            --surface: #1c2636;
+            --text: #edf2f8;
+            --muted: #a6b4c8;
+            --line: #334155;
+            --shadow: 0 12px 35px #0003
+        }
+
+        .dark-mode .navbar {
+            background: #172131ed
+        }
+
+        .dark-mode .brand,
+        .dark-mode .nav-link {
+            color: #edf2f8 !important
+        }
+
+        .dark-mode .hero {
+            background: radial-gradient(circle at 84% 10%, #263b59 0, transparent 28%), linear-gradient(180deg, #182334, #111827)
+        }
+
+        .dark-mode .hero-copy,
+        .dark-mode .trust-line {
+            color: #b6c3d4
+        }
+
+        .dark-mode .section-soft,
+        .dark-mode .form-control,
+        .dark-mode .form-select,
+        .dark-mode .tracking-code,
+        .dark-mode .role-chip {
+            background: #1b293b;
+            color: var(--text)
+        }
+
+        .dark-mode .float-card {
+            background: #1c2636;
+            border-color: var(--line)
+        }
+
+        .dark-mode .btn-outline-primary {
+            color: #b9d2f8;
+            border-color: #536780
+        }
+
+        .dark-mode .feature-card,
+        .dark-mode .panel,
+        .dark-mode .resource-card,
+        .dark-mode .step-card,
+        .dark-mode .stat-card {
+            background: var(--surface)
+        }
+
+        .dark-mode .table {
+            color: var(--text)
+        }
+
+        .dark-mode .table th,
+        .dark-mode .table td {
+            border-color: var(--line)
+        }
+
+        .dark-mode .privacy-note {
+            background: #1b3a2a;
+            border-color: #28583b;
+            color: #b7e9c4
+        }
+
+        .dark-mode .article-hero {
+            background: linear-gradient(135deg, #253753, #1b3a2a)
+        }
+
+        .dark-mode .severity-option label {
+            border-color: var(--line)
+        }
+
+        .dark-mode .hero-art .orbit {
+            background: linear-gradient(145deg, #243b5b, #213b2a)
+        }
+
+        @media(max-width:991px) {
+            .hero {
+                padding-top: 48px
+            }
+
+            .hero-art {
+                min-height: 300px;
+                margin-top: 25px
+            }
+
+            .feature-grid,
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .nav-link {
+                padding: .5rem .6rem !important
+            }
+
+            .quick-exit {
+                top: auto;
+                bottom: 15px;
+                right: 15px
+            }
+
+            .steps {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:575px) {
+            .hero {
+                padding: 40px 0
+            }
+
+            .hero h1 {
+                font-size: 2.75rem
+            }
+
+            .hero-art {
+                min-height: 260px
+            }
+
+            .orbit {
+                width: 260px
+            }
+
+            .shield {
+                transform: scale(.78)
+            }
+
+            .float-card {
+                font-size: .72rem;
+                padding: 9px 11px
+            }
+
+            .float-a {
+                left: -4%
+            }
+
+            .float-b {
+                right: -5%
+            }
+
+            .section {
+                padding: 52px 0
+            }
+
+            .feature-grid,
+            .resource-grid,
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .cta-band {
+                padding: 28px;
+                display: block
+            }
+
+            .cta-band .btn {
+                margin-top: 20px
+            }
+
+            .panel {
+                padding: 19px
+            }
+
+            .severity-options {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .stat-grid {
+                gap: 9px
+            }
+
+            .stat-card {
+                padding: 14px
+            }
+
+            .stat-card .number {
+                font-size: 1.6rem
+            }
+
+            .page-view {
+                padding-top: 28px
+            }
+
+            .nav-wrap {
+                min-height: 65px
+            }
+
+            .brand small {
+                display: none
+            }
+
+            .quick-exit {
+                bottom: 12px
+            }
+
+            .form-actions .btn {
+                flex: 1
+            }
+
+            .footer {
+                padding-top: 38px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container nav-wrap">
+            <a class="navbar-brand d-flex align-items-center gap-2 me-3" href="#" data-page="home"
+                aria-label="Safe School home">
+                <span class="brand-mark"><i class="bi bi-shield-check"></i></span><span class="brand">Safe
+                    School<small>Every voice deserves safety</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="report">Report an incident</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="track">Track report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="resources">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="faq">FAQs</a></li>
+                    <li class="nav-item ms-lg-1"><a class="btn btn-primary btn-sm" href="#" data-page="login"><i
+                                class="bi bi-person-circle me-1"></i> Portal login</a></li>
+                    <li class="nav-item ms-lg-1"><button class="btn btn-soft btn-sm" id="themeToggle"
+                            aria-label="Toggle dark mode" title="Toggle dark mode"><i
+                                class="bi bi-moon-stars"></i></button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <button class="btn btn-danger quick-exit" id="quickExit" title="Quickly leave this page"><i
+            class="bi bi-box-arrow-up-right me-1"></i> Quick exit</button>
+    <main id="main">
+        <section class="page-view active" id="page-home">
+            <section class="hero">
+                <div class="container">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <span class="eyebrow"><i class="bi bi-heart-pulse-fill"></i> You deserve to feel safe</span>
+                            <h1>A safer school starts with <span>being heard.</span></h1>
+                            <p class="hero-copy">Bullying is never “just a joke.” Share what happened in a safer,
+                                supportive space. You can make a report without creating an account.</p>
+                            <div class="hero-actions"><a class="btn btn-primary btn-lg" href="#" data-page="report"><i
+                                        class="bi bi-shield-plus me-2"></i>Report an incident <i
+                                        class="bi bi-arrow-right ms-2"></i></a><a class="btn btn-outline-primary btn-lg"
+                                    href="#" data-page="track"><i class="bi bi-search me-2"></i>Track a report</a></div>
+                            <div class="trust-line"><span><i class="bi bi-incognito"></i> No account
+                                    required</span><span><i class="bi bi-lock"></i> Privacy-first design</span><span><i
+                                        class="bi bi-universal-access"></i> Everyone belongs</span></div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="hero-art" aria-label="Illustration representing safety and support">
+                                <div class="orbit">
+                                    <div class="shield"><i class="bi bi-heart-fill"></i></div>
+                                    <div class="float-card float-a"><i class="bi bi-check-circle-fill"></i> Your voice
+                                        matters</div>
+                                    <div class="float-card float-b"><i class="bi bi-chat-heart-fill"></i> You are not
+                                        alone</div>
+                                    <div class="float-card float-c"><i class="bi bi-people-fill me-1"></i> Respect for
+                                        everyone</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="container">
+                    <div class="section-head"><span class="section-kicker">A safer way to speak up</span>
+                        <h2 class="display-6 mt-2">Support that starts by listening.</h2>
+                        <p>Whether the harm comes from a student, teacher, staff member, or anyone else, every concern
+                            deserves to be taken seriously and reviewed fairly.</p>
+                    </div>
+                    <div class="feature-grid">
+                        <article class="feature-card">
+                            <div class="icon-box"><i class="bi bi-incognito"></i></div>
+                            <h3 class="h5">Anonymous reporting</h3>
+                            <p>Share an incident without entering your name or making an account. Keep the focus on what
+                                happened.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="icon-box"><i class="bi bi-clipboard2-pulse"></i></div>
+                            <h3 class="h5">Track the next steps</h3>
+                            <p>Use a private tracking code to check the demo status and understand what happens after a
+                                report.</p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="icon-box"><i class="bi bi-book-half"></i></div>
+                            <h3 class="h5">Guidance for everyone</h3>
+                            <p>Find practical information for students, families, educators, and people supporting
+                                someone affected.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="section section-soft">
+                <div class="container">
+                    <div class="section-head"><span class="section-kicker">Simple, thoughtful, supportive</span>
+                        <h2 class="display-6 mt-2">Three steps. One important voice.</h2>
+                        <p>You do not need perfect words. Just share what you feel comfortable sharing.</p>
+                    </div>
+                    <div class="steps">
+                        <article class="step-card">
+                            <div class="step-num">01</div>
+                            <h3 class="h5">Tell us what happened</h3>
+                            <p>Choose the incident type, add the details you know, and share when and where it happened.
+                            </p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-num">02</div>
+                            <h3 class="h5">Save your tracking code</h3>
+                            <p>Your demo report gets a reference code. Keep it somewhere private so you can check its
+                                status.</p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-num">03</div>
+                            <h3 class="h5">Follow the progress</h3>
+                            <p>Use the tracking page to see a sample status timeline. Real follow-up requires the
+                                school's secure backend.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="container">
+                    <div class="cta-band">
+                        <div>
+                            <h2 class="h2 mb-0">Something doesn't feel right?</h2>
+                            <p>It's okay to ask for help. Start when you're ready.</p>
+                        </div><a class="btn btn-lg" href="#" data-page="report">Make a report <i
+                                class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </section>
+            <section class="pb-5">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="panel h-100"><span class="section-kicker">Need help now?</span>
+                                <h3 class="mt-2">Your immediate safety comes first.</h3>
+                                <p class="text-secondary">If someone is in immediate danger, move to a safer place and
+                                    contact a trusted adult, school safeguarding lead, or local emergency services. Do
+                                    not wait for a website response.</p><a href="#" data-page="resources"
+                                    class="btn btn-soft">Explore support resources</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="panel h-100"><span class="section-kicker">Our commitment</span>
+                                <h3 class="mt-2">Respect has no exceptions.</h3>
+                                <p class="text-secondary">Reports can concern any person, regardless of age, gender,
+                                    role, or position. Concerns should be reviewed impartially, without retaliation or
+                                    assumptions.</p><a href="#" data-page="about" class="btn btn-soft">Our principles <i
+                                        class="bi bi-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="page-view" id="page-report">
+            <div class="container"><span class="section-kicker">Speak up safely</span>
+                <h1 class="page-title">Report an incident</h1>
+                <p class="page-intro">You can submit a report without giving your name. Share only what you know; you do
+                    not need to investigate the incident yourself.</p>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="panel">
+                            <div class="privacy-note mb-3"><i class="bi bi-shield-lock-fill"></i>
+                                <div><strong>Your privacy matters.</strong><br>This prototype saves reports to the
+                                    local Safe School FastAPI/SQLite database (<code>safeschool.db</code>). It does not send
+                                    reports to a real school or provide production security. Do not enter real names or
+                                    sensitive details in this demo.</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="small fw-bold text-secondary" id="stepCounter">Step 1 of 3</span><span
+                                    class="small text-secondary">About 1 minute</span></div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="formProgress"></div>
+                            </div>
+                            <form id="reportForm" novalidate>
+                                <div class="step-pane active" data-step="1">
+                                    <div class="form-step-title"><span>1</span>
+                                        <div>
+                                            <h3 class="mb-0">What happened?</h3><small class="text-secondary">Start with
+                                                the type of incident.</small>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3"><label class="form-label" for="incidentType">Type of incident
+                                            <span class="required">*</span></label><select class="form-select"
+                                            id="incidentType" required>
+                                            <option value="">Choose a category</option>
+                                            <option>Verbal bullying or threats</option>
+                                            <option>Physical bullying</option>
+                                            <option>Social exclusion or rumours</option>
+                                            <option>Cyberbullying</option>
+                                            <option>Sexual harassment or misconduct</option>
+                                            <option>Discrimination or identity-based bullying</option>
+                                            <option>Peer conflict</option>
+                                            <option>Abuse of authority</option>
+                                            <option>Other / not sure</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please choose the closest category.</div>
+                                    </div>
+                                    <label class="form-label d-block">How urgent does it feel? <span
+                                            class="required">*</span></label>
+                                    <div class="severity-options mb-3">
+                                        <div class="severity-option"><input type="radio" name="severity" id="sevLow"
+                                                value="Low" required><label for="sevLow">Low<small>One-off
+                                                    concern</small></label></div>
+                                        <div class="severity-option"><input type="radio" name="severity" id="sevMed"
+                                                value="Medium"><label for="sevMed">Medium<small>Repeated /
+                                                    upsetting</small></label></div>
+                                        <div class="severity-option"><input type="radio" name="severity" id="sevHigh"
+                                                value="High"><label for="sevHigh">High<small>Threats or
+                                                    harm</small></label></div>
+                                        <div class="severity-option"><input type="radio" name="severity"
+                                                id="sevCritical" value="Critical"><label
+                                                for="sevCritical">Critical<small>Immediate danger</small></label></div>
+                                    </div>
+                                    <div class="mb-3"><label class="form-label" for="incidentTitle">Short title <span
+                                                class="required">*</span></label><input class="form-control"
+                                            id="incidentTitle" maxlength="100"
+                                            placeholder="e.g., Repeated teasing near the canteen" required>
+                                        <div class="invalid-feedback">Add a short title (at least 4 characters).</div>
+                                    </div>
+                                    <div class="mb-3"><label class="form-label" for="description">Describe what happened
+                                            <span class="required">*</span></label><textarea class="form-control"
+                                            id="description" rows="5" minlength="15" maxlength="2500"
+                                            placeholder="What happened? Was it repeated? How did it affect the person? Share facts you know."
+                                            required></textarea>
+                                        <div class="d-flex justify-content-between">
+                                            <div class="form-text">Please avoid speculation. Do not include passwords or
+                                                unrelated private information.</div>
+                                            <div class="form-text"><span id="descCount">0</span>/2500</div>
+                                        </div>
+                                        <div class="invalid-feedback">Please provide at least 15 characters.</div>
+                                    </div>
+                                    <div class="form-actions justify-content-end"><button type="button"
+                                            class="btn btn-primary" data-next>Continue <i
+                                                class="bi bi-arrow-right ms-1"></i></button></div>
+                                </div>
+                                <div class="step-pane" data-step="2">
+                                    <div class="form-step-title"><span>2</span>
+                                        <div>
+                                            <h3 class="mb-0">When and where?</h3><small
+                                                class="text-secondary">Approximate details are okay.</small>
+                                        </div>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-md-6"><label class="form-label" for="incidentDate">Date of
+                                                incident</label><input type="date" class="form-control"
+                                                id="incidentDate"></div>
+                                        <div class="col-md-6"><label class="form-label" for="incidentTime">Approximate
+                                                time (optional)</label><input type="time" class="form-control"
+                                                id="incidentTime"></div>
+                                        <div class="col-md-6"><label class="form-label" for="schoolName">School /
+                                                institution <span class="required">*</span></label><input
+                                                class="form-control" id="schoolName" maxlength="120"
+                                                placeholder="School name" required>
+                                            <div class="invalid-feedback">Enter the school or institution.</div>
+                                        </div>
+                                        <div class="col-md-6"><label class="form-label" for="location">Location at
+                                                school</label><input class="form-control" id="location" maxlength="120"
+                                                placeholder="e.g., Corridor, bus, classroom"></div>
+                                        <div class="col-md-6"><label class="form-label" for="personRole">Person reported
+                                                (role, if known)</label><select class="form-select" id="personRole">
+                                                <option value="">Prefer not to say / unknown</option>
+                                                <option>Student</option>
+                                                <option>Teacher</option>
+                                                <option>School leadership</option>
+                                                <option>Administrative staff</option>
+                                                <option>Support staff</option>
+                                                <option>Transport staff</option>
+                                                <option>Parent / visitor</option>
+                                                <option>Other adult</option>
+                                                <option>Multiple people / mixed roles</option>
+                                            </select></div>
+                                        <div class="col-md-6"><label class="form-label" for="repeatIncident">Has this
+                                                happened before?</label><select class="form-select" id="repeatIncident">
+                                                <option>No / not sure</option>
+                                                <option>Yes, a few times</option>
+                                                <option>Yes, repeatedly</option>
+                                            </select></div>
+                                        <div class="col-12"><label class="form-label" for="peopleDetails">Details about
+                                                the person(s) involved (optional)</label><textarea class="form-control"
+                                                id="peopleDetails" rows="3" maxlength="700"
+                                                placeholder="If useful, describe roles or identifying context. Only share details needed to review the incident."></textarea>
+                                            <div class="form-text">This is a demo form. Do not enter real names or
+                                                identifying information.</div>
+                                        </div>
+                                        <div class="col-12"><label class="form-label" for="witnesses">Witnesses or other
+                                                context (optional)</label><textarea class="form-control" id="witnesses"
+                                                rows="2" maxlength="500"
+                                                placeholder="Anyone who may have seen what happened? Avoid names in this demo."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions"><button type="button" class="btn btn-outline-primary"
+                                            data-prev><i class="bi bi-arrow-left me-1"></i> Back</button><button
+                                            type="button" class="btn btn-primary" data-next>Continue <i
+                                                class="bi bi-arrow-right ms-1"></i></button></div>
+                                </div>
+                                <div class="step-pane" data-step="3">
+                                    <div class="form-step-title"><span>3</span>
+                                        <div>
+                                            <h3 class="mb-0">Final checks</h3><small class="text-secondary">Your report
+                                                can help identify patterns.</small>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3"><label class="form-label" for="impact">What support may help?
+                                            (optional)</label><select class="form-select" id="impact">
+                                            <option value="">Choose if you want</option>
+                                            <option>Help to feel safe at school</option>
+                                            <option>Support from a counselor</option>
+                                            <option>Stop the behaviour / prevent repetition</option>
+                                            <option>Review by a safeguarding lead</option>
+                                            <option>Not sure yet</option>
+                                        </select></div>
+                                    <div class="mb-3"><label class="form-label" for="evidence">Evidence attachment (demo
+                                            only)</label><input class="form-control" type="file" id="evidence"
+                                            accept=".jpg,.jpeg,.png,.pdf,.txt">
+                                        <div class="form-text">File is not uploaded or stored. For safety, do not attach
+                                            explicit, intimate, or otherwise sensitive images.</div>
+                                    </div>
+                                    <div class="privacy-note mb-3"><i class="bi bi-info-circle-fill"></i>
+                                        <div><strong>Before you submit</strong><br>Reports should be reviewed fairly and
+                                            confidentially by authorised safeguarding staff. This demo cannot notify
+                                            staff or guarantee follow-up.</div>
+                                    </div>
+                                    <div class="checkline mb-3"><input type="checkbox" id="confirmTruth" required><label
+                                            for="confirmTruth">I have shared this in good faith and understand that this
+                                            is a demonstration prototype. <span class="required">*</span></label></div>
+                                    <div class="checkline"><input type="checkbox" id="confirmSafety"><label
+                                            for="confirmSafety">I understand that if someone is in immediate danger, I
+                                            should contact a trusted adult or emergency services now.</label></div>
+                                    <div class="form-actions"><button type="button" class="btn btn-outline-primary"
+                                            data-prev><i class="bi bi-arrow-left me-1"></i> Back</button><button
+                                            type="submit" class="btn btn-primary"><i
+                                                class="bi bi-shield-check me-1"></i> Submit demo report</button></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="panel mb-3">
+                            <div class="icon-box"><i class="bi bi-heart"></i></div>
+                            <h3>You are not to blame.</h3>
+                            <p class="text-secondary mb-0">Bullying is a behaviour that needs to be addressed. You
+                                deserve to be treated with respect, whatever your age, identity, or role.</p>
+                        </div>
+                        <div class="panel">
+                            <h3 class="h5">A few helpful reminders</h3>
+                            <ul class="text-secondary ps-3 mb-0">
+                                <li class="mb-2">Only share details you know or witnessed.</li>
+                                <li class="mb-2">It is okay if you are unsure which category fits.</li>
+                                <li class="mb-2">Keep your tracking code private.</li>
+                                <li>If safe, talk with a trusted adult too.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-success">
+            <div class="container">
+                <div class="panel result-box mx-auto" style="max-width:720px">
+                    <div class="success-icon"><i class="bi bi-check2"></i></div><span class="section-kicker">Demo report
+                        received</span>
+                    <h1 class="page-title mt-2">Thank you for speaking up.</h1>
+                    <p class="text-secondary">Your report has been saved to the Safe School database for demonstration
+                        purposes only. It has not been sent to a real school or safeguarding team.</p>
+                    <p class="mb-2 fw-bold">Your demo tracking code</p>
+                    <div class="tracking-code mb-3"><span id="successTrackingCode">SAFE-XXXXXX</span><button
+                            class="btn btn-sm btn-soft" id="copyTracking" aria-label="Copy tracking code"><i
+                                class="bi bi-copy"></i></button></div>
+                    <p class="small text-secondary">Save this code privately. Anyone with the code can view this demo
+                        report's status while the backend is running.</p>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3"><button class="btn btn-primary"
+                            id="trackThisReport">Track this report <i
+                                class="bi bi-arrow-right ms-1"></i></button><button class="btn btn-outline-primary"
+                            id="newReport">Submit another report</button><button class="btn btn-soft"
+                            data-page="home">Back to home</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-track">
+            <div class="container"><span class="section-kicker">Your report, your reference</span>
+                <h1 class="page-title">Track a report</h1>
+                <p class="page-intro">Enter the tracking code you received after submission to check its latest status
+                    from the Safe School backend database.</p>
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="panel">
+                            <form id="trackForm"><label class="form-label" for="trackingInput">Tracking code</label>
+                                <div class="input-group"><input class="form-control" id="trackingInput"
+                                        placeholder="e.g., SAFE-A1B2C3" autocomplete="off" required><button
+                                        class="btn btn-primary" type="submit"><i class="bi bi-search me-1"></i>
+                                        Track</button></div>
+                                <div class="form-text mt-2">Status is loaded live from the FastAPI SQLite database.</div>
+                            </form>
+                            <div id="trackingResult" class="mt-4" aria-live="polite"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="panel">
+                            <div class="icon-box"><i class="bi bi-key"></i></div>
+                            <h3>Keep your code safe</h3>
+                            <p class="text-secondary">Treat your tracking code like a private reference. Avoid sharing
+                                it publicly. This demo does not verify your identity or connect to a real
+                                case-management system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-dashboard">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                    <div><span class="section-kicker">Staff portal preview</span>
+                        <h1 class="page-title">Case overview</h1>
+                        <p class="text-secondary mb-0">Illustrative dashboard for a school safeguarding team.</p>
+                    </div>
+                    <div class="d-flex gap-2"><button class="btn btn-outline-primary" id="exportReports"><i
+                                class="bi bi-download me-1"></i> Export demo CSV</button><button class="btn btn-soft"
+                            id="clearDemo"><i class="bi bi-trash3 me-1"></i> Clear demo data</button></div>
+                </div>
+                <div class="alert alert-warning"><i class="bi bi-exclamation-triangle-fill me-2"></i><strong>Demo
+                        only:</strong> these figures are not real school data. This portal has no authentication or
+                    access controls and must not be used for actual safeguarding cases.</div>
+                <div class="stat-grid">
+                    <div class="stat-card"><span class="stat-icon"><i class="bi bi-inbox"></i></span>
+                        <div class="label">Total reports</div>
+                        <div class="number" id="statTotal">0</div><small class="text-secondary">Saved in database</small>
+                    </div>
+                    <div class="stat-card"><span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
+                        <div class="label">Pending</div>
+                        <div class="number" id="statPending">0</div><small class="text-secondary">Awaiting demo
+                            review</small>
+                    </div>
+                    <div class="stat-card"><span class="stat-icon"><i class="bi bi-exclamation-circle"></i></span>
+                        <div class="label">High / critical</div>
+                        <div class="number" id="statCritical">0</div><small class="text-secondary">Priority
+                            categories</small>
+                    </div>
+                    <div class="stat-card"><span class="stat-icon"><i class="bi bi-check-circle"></i></span>
+                        <div class="label">Resolved</div>
+                        <div class="number" id="statResolved">0</div><small class="text-secondary">Demo status</small>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Reports over time</h3>
+                        <p class="text-secondary small">Recent demo submissions by date</p>
+                        <div class="chart-wrap"><canvas id="trendChart"
+                                aria-label="Line chart showing demo reports over time"></canvas></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Incident categories</h3>
+                        <p class="text-secondary small">Distribution of saved demo reports</p>
+                        <div class="chart-wrap"><canvas id="typeChart"
+                                aria-label="Doughnut chart showing incident categories"></canvas></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3">
+                        <div>
+                            <h3 class="mb-1">Recent reports</h3>
+                            <p class="text-secondary small mb-0">Demo records only</p>
+                        </div><input class="form-control" id="dashboardSearch" style="max-width:280px"
+                            placeholder="Search code or title" aria-label="Search demo reports">
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTable">
+                                <tr>
+                                    <td colspan="7" class="text-center text-secondary py-4">No demo reports yet. Submit
+                                        one to see it here.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-resources">
+            <div class="container"><span class="section-kicker">Learn, notice, support</span>
+                <h1 class="page-title">Resource library</h1>
+                <p class="page-intro">Practical guidance for students, parents, teachers, and anyone who wants to help
+                    make school safer.</p>
+                <div class="filter-row"><input class="form-control" id="resourceSearch"
+                        placeholder="Search resources..." aria-label="Search resources"><select class="form-select"
+                        id="resourceFilter" aria-label="Filter resource category">
+                        <option value="all">All audiences</option>
+                        <option value="students">For students</option>
+                        <option value="parents">For parents</option>
+                        <option value="educators">For educators</option>
+                        <option value="everyone">For everyone</option>
+                    </select></div>
+                <div class="resource-grid" id="resourceGrid">
+                    <article class="resource-card" data-category="students">
+                        <div class="resource-art"><i class="bi bi-chat-square-heart"></i></div>
+                        <div class="resource-body"><span class="tag">For students</span>
+                            <h3 class="h5 mt-3">How to ask for help</h3>
+                            <p>Simple ways to tell a trusted adult what happened, even when it feels difficult.</p><a
+                                href="#" data-article="ask-help">Read guide <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-category="everyone">
+                        <div class="resource-art"><i class="bi bi-eye"></i></div>
+                        <div class="resource-body"><span class="tag">For everyone</span>
+                            <h3 class="h5 mt-3">Recognising bullying</h3>
+                            <p>Understand repeated harmful behaviour, power imbalance, and when to seek support.</p><a
+                                href="#" data-article="recognise">Read guide <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-category="parents">
+                        <div class="resource-art"><i class="bi bi-house-heart"></i></div>
+                        <div class="resource-body"><span class="tag">For parents</span>
+                            <h3 class="h5 mt-3">Listen without blame</h3>
+                            <p>Respond calmly, ask open questions, and help a child feel believed and supported.</p><a
+                                href="#" data-article="parents">Read guide <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-category="educators">
+                        <div class="resource-art"><i class="bi bi-people"></i></div>
+                        <div class="resource-body"><span class="tag">For educators</span>
+                            <h3 class="h5 mt-3">Responding fairly</h3>
+                            <p>Take concerns seriously, document facts, protect privacy, and avoid retaliation.</p><a
+                                href="#" data-article="educators">Read guide <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-category="students">
+                        <div class="resource-art"><i class="bi bi-phone"></i></div>
+                        <div class="resource-body"><span class="tag">For students</span>
+                            <h3 class="h5 mt-3">Cyberbullying basics</h3>
+                            <p>Save relevant evidence safely, block where appropriate, and report harmful behaviour.</p>
+                            <a href="#" data-article="cyber">Read guide <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-category="everyone">
+                        <div class="resource-art"><i class="bi bi-life-preserver"></i></div>
+                        <div class="resource-body"><span class="tag">For everyone</span>
+                            <h3 class="h5 mt-3">If someone is in danger</h3>
+                            <p>Prioritise immediate safety and contact a trusted adult or emergency support.</p><a
+                                href="#" data-article="urgent">Read guide <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div id="noResources" class="panel text-center mt-3 d-none">
+                    <p class="mb-0 text-secondary">No resources match your search. Try another term.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-article">
+            <div class="container" style="max-width:900px"><a href="#" data-page="resources"
+                    class="btn btn-soft mb-4"><i class="bi bi-arrow-left me-1"></i> All resources</a>
+                <div class="article-hero"><span class="section-kicker">Safe School guide</span>
+                    <h1 class="page-title mt-2" id="articleTitle">How to ask for help</h1>
+                    <p class="mb-0 text-secondary" id="articleSubtitle">You do not have to handle this alone.</p>
+                </div>
+                <div class="panel" id="articleContent"></div>
+                <div class="panel mt-3">
+                    <h3 class="h5">Need to share a concern?</h3>
+                    <p class="text-secondary">You can use this website's demo report form. Remember, it does not notify
+                        a real school team.</p><a class="btn btn-primary" href="#" data-page="report">Report an
+                        incident</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-faq">
+            <div class="container"><span class="section-kicker">Clear answers</span>
+                <h1 class="page-title">Frequently asked questions</h1>
+                <p class="page-intro">A few things to know before you make a report.</p>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="panel">
+                            <details class="faq-item" open>
+                                <summary>Can I report anonymously?</summary>
+                                <p>The form does not ask for your name. In this single-file demo, data is saved only in
+                                    your browser. A real anonymous service needs a secure backend designed not to
+                                    collect identifying metadata unnecessarily.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>Who can be reported?</summary>
+                                <p>A concern can involve any person in the school community, including a student,
+                                    teacher, staff member, administrator, or visitor. Reports should be assessed fairly
+                                    regardless of age, gender, or role.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>What if I am not sure it is bullying?</summary>
+                                <p>You can still raise a concern. Describe what happened as accurately as you can and
+                                    choose the closest category. The appropriate safeguarding team can assess the
+                                    details.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>Can I report something I witnessed?</summary>
+                                <p>Yes. You can report something that happened to you or something you witnessed. Make
+                                    clear what you saw or heard directly and what you learned from someone else.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>Will a report be kept confidential?</summary>
+                                <p>A real service should restrict case details to authorised staff and explain any
+                                    limits to confidentiality, especially where a person may be at risk. This prototype
+                                    has no server-side security, so do not enter real sensitive information.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>How long does an investigation take?</summary>
+                                <p>This demo cannot promise a response time. A real school should have a clear
+                                    safeguarding process, prioritise immediate risk, and communicate appropriate
+                                    updates.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>What if someone is in immediate danger?</summary>
+                                <p>Do not wait for a website response. Move to a safer place if possible and contact a
+                                    trusted adult, safeguarding lead, or local emergency services.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>Can I change or withdraw my report?</summary>
+                                <p>This prototype does not provide secure case editing. In a real service, contact the
+                                    designated safeguarding team using the school's official process.</p>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="panel">
+                            <div class="icon-box"><i class="bi bi-chat-dots"></i></div>
+                            <h3 class="h5">Still unsure?</h3>
+                            <p class="text-secondary">Talk with a trusted adult or school safeguarding contact. You can
+                                also explore the resource library for guidance.</p><a href="#" data-page="resources"
+                                class="btn btn-soft">Browse resources</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-about">
+            <div class="container"><span class="section-kicker">What we stand for</span>
+                <h1 class="page-title">Safety, dignity, and fairness.</h1>
+                <p class="page-intro">Safe School is a concept for making it easier to raise concerns about bullying and
+                    harmful behaviour in school communities.</p>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="icon-box"><i class="bi bi-person-hearts"></i></div>
+                            <h3 class="h5">People first</h3>
+                            <p>Listen without blaming the person who raises a concern. Support should be respectful and
+                                age-appropriate.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="icon-box"><i class="bi bi-scale"></i></div>
+                            <h3 class="h5">Fair review</h3>
+                            <p>Any report deserves a careful, impartial review. A report is a concern to assess, not
+                                proof by itself.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="icon-box"><i class="bi bi-lock"></i></div>
+                            <h3 class="h5">Privacy by design</h3>
+                            <p>Only authorised people should access real case data, with secure storage and clear
+                                retention rules.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-4"><i class="bi bi-info-circle me-2"></i>This website is a student
+                    project prototype, not an official school reporting service. A real launch requires backend
+                    security, safeguarding procedures, and school approval.</div>
+            </div>
+        </section>
+
+        <section class="page-view" id="page-login">
+            <div class="container">
+                <div class="auth-wrap">
+                    <div class="auth-logo"><span class="brand-mark"><i class="bi bi-shield-check"></i></span>
+                        <div>
+                            <h1 class="h3 mb-0">Welcome back</h1>
+                            <p class="text-secondary mb-0">Preview the role-based staff portal</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="alert alert-warning small"><i class="bi bi-exclamation-triangle me-1"></i>Demo
+                            sign-in only. No real accounts, passwords, or authentication are created.</div>
+                        <form id="loginForm">
+                            <div class="mb-3"><label class="form-label" for="loginEmail">Email address</label><input
+                                    type="email" class="form-control" id="loginEmail" placeholder="you@school.edu"
+                                    required></div>
+                            <div class="mb-3"><label class="form-label" for="loginPassword">Password</label><input
+                                    type="password" class="form-control" id="loginPassword"
+                                    placeholder="Enter any demo password" required minlength="3"></div>
+                            <div class="mb-3"><label class="form-label" for="loginRole">Preview role</label><select
+                                    class="form-select" id="loginRole">
+                                    <option>Student</option>
+                                    <option>Parent / guardian</option>
+                                    <option>Teacher</option>
+                                    <option>Counselor</option>
+                                    <option>Administrator</option>
+                                </select></div><button class="btn btn-primary w-100" type="submit">Open demo portal <i
+                                    class="bi bi-arrow-right ms-1"></i></button>
+                        </form>
+                        <div class="role-preview"><span class="role-chip">Student</span><span
+                                class="role-chip">Parent</span><span class="role-chip">Teacher</span><span
+                                class="role-chip">Counselor</span><span class="role-chip">Admin</span></div>
+                    </div>
+                    <p class="small text-secondary text-center mt-3">For a real deployment, add FastAPI authentication
+                        and role-based permissions. Never store passwords in browser storage.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3"><span class="brand-mark"><i
+                                class="bi bi-shield-check"></i></span><span class="brand">Safe School<small>Every voice
+                                deserves safety</small></span></div>
+                    <p class="mb-0" style="max-width:390px">A school community where people are heard, concerns are
+                        reviewed fairly, and everyone deserves respect.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3 class="h6 text-white mb-3">Get support</h3>
+                    <div class="d-grid gap-2"><a href="#" data-page="report">Report an incident</a><a href="#"
+                            data-page="track">Track a report</a><a href="#" data-page="resources">Resources</a></div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3 class="h6 text-white mb-3">Learn more</h3>
+                    <div class="d-grid gap-2"><a href="#" data-page="about">Our principles</a><a href="#"
+                            data-page="faq">FAQs</a><a href="#" data-page="login">Staff portal</a></div>
+                </div>
+                <div class="col-lg-3">
+                    <h3 class="h6 text-white mb-3">A gentle reminder</h3>
+                    <p class="small">If someone is in immediate danger, contact a trusted adult or local emergency
+                        services. Do not wait for an online form.</p>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Safe School · Student
+                    project prototype</span><span>Built with care · Privacy and safety first</span></div>
+        </div>
+    </footer>
+    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+        <div id="appToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">Done.</div><button type="button" class="btn-close me-2 m-auto"
+                    data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            'use strict';
+            const $ = (s, root = document) => root.querySelector(s);
+            const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+            const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000/api' : '/api';
+            let currentStep = 1, lastSubmittedCode = '', trendChart = null, typeChart = null, cachedReports = [];
+            const toast = new bootstrap.Toast($('#appToast'), { delay: 3200 });
+            function notify(message) { $('#toastMessage').textContent = message; toast.show(); }
+            function safeText(value = '') { return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+            async function apiFetch(path, options = {}) {
+                const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
+                let res;
+                try {
+                    res = await fetch(API_BASE + path, { ...options, headers });
+                } catch (err) {
+                    throw new Error('Could not reach the Safe School backend. Make sure `python end.py` is running.');
+                }
+                const isJson = (res.headers.get('content-type') || '').includes('application/json');
+                const data = isJson ? await res.json().catch(() => null) : null;
+                if (!res.ok) {
+                    const detail = data && data.detail ? (Array.isArray(data.detail) ? data.detail.map(d => d.msg).join('; ') : String(data.detail)) : `Request failed (${res.status})`;
+                    const err = new Error(detail);
+                    err.status = res.status;
+                    throw err;
+                }
+                return data;
+            }
+            function reportDate(r) { return r.created_at || r.createdAt || ''; }
+            function dateText(value) { if (!value) return 'Not provided'; const d = new Date(value); return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) }
+            function dateKey(value) { if (!value) return ''; const d = new Date(value); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10) }
+            function statusClass(status) { return status === 'Resolved' ? 'status-resolved' : status === 'Investigating' ? 'status-investigating' : '' }
+            function goPage(page) {
+                if (!$('#page-' + page)) { page = 'home' }
+                $$('.page-view').forEach(el => el.classList.toggle('active', el.id === 'page-' + page));
+                $$('.nav-link[data-page]').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+                const nav = $('#navMenu'); if (nav.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+                window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                if (page === 'dashboard') renderDashboard();
+                if (page === 'report') refreshProgress();
+                if (page === 'track') setTimeout(() => $('#trackingInput')?.focus({ preventScroll: true }), 100);
+            }
+            document.addEventListener('click', e => {
+                const nav = e.target.closest('[data-page]'); if (nav) { e.preventDefault(); goPage(nav.dataset.page); return }
+                const article = e.target.closest('[data-article]'); if (article) { e.preventDefault(); showArticle(article.dataset.article) }
+            });
+            function showArticle(key) {
+                const articles = {
+                    'ask-help': { title: 'How to ask for help', subtitle: 'You do not have to handle this alone.', sections: [['Choose a safe person', 'Think of an adult you trust: a family member, counselor, teacher you feel safe with, or another safeguarding contact. If the concern involves one adult, choose someone independent of that person.'], ['Start with what you know', 'You can say: “Something has been happening and I need help.” Describe what you saw, heard, or experienced. It is okay not to remember every detail.'], ['Ask for a next step', 'Tell them what would help you feel safer. If you are worried about retaliation, say so clearly and ask how your privacy will be protected.'], ['If the first person does not listen', 'Try another trusted adult or the school’s designated safeguarding lead. If someone is in immediate danger, contact emergency support.']] },
+                    'recognise': { title: 'Recognising bullying', subtitle: 'Repeated harmful behaviour deserves attention.', sections: [['What can it look like?', 'Bullying can be physical, verbal, social, or online. It may include threats, repeated humiliation, exclusion, rumours, harassment, or misuse of authority.'], ['Look at the pattern', 'Consider whether behaviour is repeated, causes harm, or involves a power imbalance. A single incident can still be serious and may need action, even if it is not described as bullying.'], ['Avoid assumptions', 'Listen to people involved and focus on observable behaviour. A report is a concern to assess, not proof by itself.'], ['What to do', 'Record factual details when safe, seek help from an appropriate trusted adult, and avoid retaliation or public accusations.']] },
+                    'parents': { title: 'Listen without blame', subtitle: 'A calm response can help a child feel safer.', sections: [['Listen first', 'Give the child time to speak. Thank them for telling you and reassure them that the behaviour is not their fault.'], ['Ask open questions', 'Try “Can you tell me what happened next?” rather than leading questions. Avoid promising absolute secrecy if someone may be at risk.'], ['Make a safety plan', 'Discuss which adults and spaces feel safe, how to report further incidents, and what follow-up is expected. Keep notes factual.'], ['Work with the school', 'Ask about its safeguarding process, confidentiality limits, steps to prevent retaliation, and how progress will be communicated.']] },
+                    'educators': { title: 'Responding fairly', subtitle: 'Every concern deserves a consistent safeguarding response.', sections: [['Listen and document', 'Respond calmly, protect privacy, and record dates, locations, direct observations, and the words used where relevant.'], ['Assess immediate safety', 'If there is immediate danger or a safeguarding concern, follow the institution’s urgent escalation process. Do not wait for routine review.'], ['Review impartially', 'Do not assume a report proves wrongdoing. Hear relevant accounts fairly, follow policy, and involve the designated safeguarding lead where appropriate.'], ['Prevent retaliation', 'Share information only with people who need it, monitor safety where appropriate, and explain the next steps and limits of confidentiality.']] },
+                    'cyber': { title: 'Cyberbullying basics', subtitle: 'Online harm is real, and support is available.', sections: [['Pause before responding', 'Avoid escalating a conflict. Use platform tools to mute, block, or report the account where appropriate.'], ['Preserve relevant evidence safely', 'If safe, keep dates and screenshots that show context. Do not redistribute intimate, explicit, or harmful content. Seek adult help with sensitive evidence.'], ['Protect accounts', 'Review privacy settings, change compromised passwords, and enable multi-factor authentication if available.'], ['Tell someone', 'Share the situation with a trusted adult or school safeguarding contact, especially if threats, stalking, or private information are involved.']] },
+                    'urgent': { title: 'If someone is in danger', subtitle: 'Immediate safety comes before an online report.', sections: [['Move to safety if possible', 'Go to a supervised or safer place. Do not confront someone if that could increase risk.'], ['Contact help now', 'Tell a trusted adult, school safeguarding lead, or local emergency services if there is immediate danger or serious threat.'], ['Share essential information', 'Explain where the person is, what is happening, and what help is needed. Follow the instructions of emergency responders.'], ['Use reporting for follow-up', 'A website form can support later documentation, but it is not a substitute for urgent assistance.']] }
+                };
+                const a = articles[key] || articles['ask-help']; $('#articleTitle').textContent = a.title; $('#articleSubtitle').textContent = a.subtitle;
+                $('#articleContent').innerHTML = a.sections.map(([h, p]) => `<section class="mb-4"><h2 class="h5">${safeText(h)}</h2><p class="text-secondary mb-0">${safeText(p)}</p></section>`).join('');
+                goPage('article');
+            }
+            function setStep(n) { currentStep = Math.min(3, Math.max(1, n)); $$('.step-pane').forEach(el => el.classList.toggle('active', Number(el.dataset.step) === currentStep)); $('#stepCounter').textContent = `Step ${currentStep} of 3`; $('#formProgress').style.width = `${(currentStep / 3) * 100}%`; $('#page-report').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            function refreshProgress() { $('#formProgress').style.width = `${(currentStep / 3) * 100}%`; $('#stepCounter').textContent = `Step ${currentStep} of 3`; }
+            function validPane(step) {
+                const pane = $(`.step-pane[data-step="${step}"]`); let ok = true;
+                $$('input,select,textarea', pane).forEach(el => {
+                    if (el.type === 'file' || el.type === 'checkbox' && !el.required || el.type === 'radio' && !el.required && !el.checked) return;
+                    if (el.required && el.type === 'radio') { const group = $$(`input[name="${el.name}"]`, pane); if (!group.some(r => r.checked)) { ok = false; group.forEach(r => r.setCustomValidity('Choose a severity')); } else group.forEach(r => r.setCustomValidity('')); return }
+                    if (el.required && !el.checkValidity()) { ok = false; el.classList.add('is-invalid') } else el.classList.remove('is-invalid');
+                    if (el.id === 'incidentTitle' && el.value.trim().length < 4) { ok = false; el.classList.add('is-invalid') }
+                    if (el.id === 'description' && el.value.trim().length < 15) { ok = false; el.classList.add('is-invalid') }
+                    if (el.id === 'schoolName' && !el.value.trim()) { ok = false; el.classList.add('is-invalid') }
+                });
+                if (!ok) { const first = $('.is-invalid', pane); if (first) first.focus(); notify('Please check the required fields before continuing.') }
+                return ok;
+            }
+            $$('[data-next]').forEach(btn => btn.addEventListener('click', () => { if (validPane(currentStep)) setStep(currentStep + 1) }));
+            $$('[data-prev]').forEach(btn => btn.addEventListener('click', () => setStep(currentStep - 1)));
+            $('#description').addEventListener('input', e => { $('#descCount').textContent = e.target.value.length; saveDraft() });
+            const draftFields = ['incidentType', 'incidentTitle', 'description', 'schoolName', 'location', 'personRole', 'repeatIncident', 'peopleDetails', 'witnesses', 'impact', 'incidentDate', 'incidentTime'];
+            function saveDraft() { try { const d = {}; draftFields.forEach(id => d[id] = $('#' + id).value); d.severity = $('input[name="severity"]:checked')?.value || ''; sessionStorage.setItem('safeschool_draft', JSON.stringify(d)) } catch (e) { } }
+            function loadDraft() { try { const d = JSON.parse(sessionStorage.getItem('safeschool_draft') || '{}'); draftFields.forEach(id => { if (d[id] !== undefined) $('#' + id).value = d[id] }); if (d.severity) { const radio = $(`input[name="severity"][value="${d.severity}"]`); if (radio) radio.checked = true } $('#descCount').textContent = $('#description').value.length } catch (e) { } }
+            draftFields.forEach(id => $('#' + id).addEventListener('input', saveDraft)); $$('input[name="severity"]').forEach(el => el.addEventListener('change', saveDraft)); loadDraft();
+            $('#reportForm').addEventListener('submit', async e => {
+                e.preventDefault(); if (!validPane(3)) return;
+                const title = $('#incidentTitle').value.trim(), description = $('#description').value.trim(), school = $('#schoolName').value.trim();
+                if (title.length < 4 || description.length < 15) { setStep(1); notify('Please complete the incident title and description.'); return }
+                if (!school) { setStep(2); notify('Please enter the school or institution.'); return }
+                if (!$('#confirmTruth').checked) { $('#confirmTruth').focus(); notify('Please confirm the demo notice before submitting.'); return }
+                const submitBtn = $('#reportForm button[type="submit"]');
+                const originalLabel = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...';
+                const payload = {
+                    title,
+                    description,
+                    type: $('#incidentType').value,
+                    severity: $('input[name="severity"]:checked')?.value || 'Medium',
+                    date: $('#incidentDate').value || null,
+                    time: $('#incidentTime').value || null,
+                    school,
+                    location: $('#location').value.trim() || null,
+                    role: $('#personRole').value || null,
+                    repeat: $('#repeatIncident').value || null,
+                    people: $('#peopleDetails').value.trim() || null,
+                    witnesses: $('#witnesses').value.trim() || null,
+                    impact: $('#impact').value || null
+                };
+                try {
+                    const report = await apiFetch('/reports', { method: 'POST', body: JSON.stringify(payload) });
+                    lastSubmittedCode = report.code;
+                    $('#successTrackingCode').textContent = report.code;
+                    $('#trackingInput').value = report.code;
+                    try { sessionStorage.removeItem('safeschool_draft') } catch (err) { }
+                    $('#reportForm').reset();
+                    $('#descCount').textContent = '0';
+                    setStep(1);
+                    goPage('success');
+                    notify('Report saved successfully.');
+                } catch (err) {
+                    notify(err.message || 'Could not submit report. Please try again.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalLabel;
+                }
+            });
+            $('#copyTracking').addEventListener('click', async () => { try { await navigator.clipboard.writeText(lastSubmittedCode); notify('Tracking code copied.') } catch (e) { notify('Your code is ' + lastSubmittedCode) } });
+            $('#trackThisReport').addEventListener('click', () => { $('#trackingInput').value = lastSubmittedCode; goPage('track'); renderTracking(lastSubmittedCode) });
+            $('#newReport').addEventListener('click', () => { setStep(1); goPage('report') });
+            $('#trackForm').addEventListener('submit', e => { e.preventDefault(); renderTracking($('#trackingInput').value.trim().toUpperCase()) });
+            async function renderTracking(code) {
+                const box = $('#trackingResult');
+                if (!code) { box.innerHTML = '<div class="alert alert-warning mb-0">Enter a tracking code to search.</div>'; return }
+                box.innerHTML = '<div class="text-secondary small"><span class="spinner-border spinner-border-sm me-2" role="status"></span>Checking report status...</div>';
+                let report;
+                try {
+                    report = await apiFetch('/reports/' + encodeURIComponent(code));
+                } catch (err) {
+                    if (err.status === 404) {
+                        box.innerHTML = '<div class="alert alert-warning mb-0"><i class="bi bi-search me-2"></i>No matching report was found in the database. Double-check your tracking code.</div>';
+                    } else {
+                        box.innerHTML = `<div class="alert alert-danger mb-0"><i class="bi bi-exclamation-triangle me-2"></i>${safeText(err.message)}</div>`;
+                    }
+                    return;
+                }
+                const updatesList = Array.isArray(report.updates) && report.updates.length ? report.updates : [{ status: report.status, date: reportDate(report), message: 'Report received.' }];
+                const updates = updatesList.map(u => `<div class="timeline-item"><strong>${safeText(u.status)}</strong><p>${safeText(u.message)}</p><small class="text-secondary">${safeText(u.date ? new Date(u.date).toLocaleString() : '')}</small></div>`).join('');
+                box.innerHTML = `<div class="d-flex justify-content-between flex-wrap gap-2 align-items-start"><div><span class="section-kicker">Tracking result</span><h3 class="mt-1">${safeText(report.title)}</h3></div><span class="status-pill ${statusClass(report.status)}"><i class="bi bi-circle-fill" style="font-size:.45rem"></i>${safeText(report.status)}</span></div><div class="row g-3 mt-1"><div class="col-sm-6"><small class="text-secondary d-block">Tracking code</small><strong>${safeText(report.code)}</strong></div><div class="col-sm-6"><small class="text-secondary d-block">Submitted</small><strong>${safeText(dateText(reportDate(report)))}</strong></div><div class="col-sm-6"><small class="text-secondary d-block">Category</small><strong>${safeText(report.type)}</strong></div><div class="col-sm-6"><small class="text-secondary d-block">Priority</small><strong>${safeText(report.severity)}</strong></div></div><h4 class="h6 mt-4">Status timeline</h4><div class="tracking-timeline">${updates}</div><div class="alert alert-info small mt-3 mb-0">This status comes from the prototype FastAPI/SQLite database, not an official school system.</div>`;
+            }
+            function renderDashboardFromCache() {
+                const reports = cachedReports;
+                const q = ($('#dashboardSearch').value || '').toLowerCase();
+                const shown = reports.filter(r => `${r.code} ${r.title} ${r.type}`.toLowerCase().includes(q));
+                $('#reportsTable').innerHTML = shown.length ? shown.map(r => `<tr><td><strong>${safeText(r.code)}</strong></td><td>${safeText(r.title)}</td><td>${safeText(r.type)}</td><td><span class="badge ${r.severity === 'Critical' ? 'text-bg-danger' : r.severity === 'High' ? 'text-bg-warning' : 'text-bg-light'}">${safeText(r.severity)}</span></td><td><span class="status-pill ${statusClass(r.status)}">${safeText(r.status)}</span></td><td>${safeText(dateText(reportDate(r)))}</td><td><button class="btn btn-sm btn-soft" data-view-code="${safeText(r.code)}">View</button> <select class="form-select form-select-sm d-inline-block" style="width:auto;max-width:130px" data-status-code="${safeText(r.code)}" aria-label="Change status for ${safeText(r.code)}"><option ${r.status === 'Pending' ? 'selected' : ''}>Pending</option><option ${r.status === 'Investigating' ? 'selected' : ''}>Investigating</option><option ${r.status === 'Resolved' ? 'selected' : ''}>Resolved</option><option ${r.status === 'Closed' ? 'selected' : ''}>Closed</option><option ${r.status === 'Escalated' ? 'selected' : ''}>Escalated</option></select></td></tr>`).join('') : '<tr><td colspan="7" class="text-center text-secondary py-4">No matching reports.</td></tr>';
+                const dates = []; const counts = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const key = d.toISOString().slice(0, 10); dates.push(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })); counts.push(reports.filter(r => dateKey(reportDate(r)) === key).length) }
+                const typeCounts = {}; reports.forEach(r => typeCounts[r.type] = (typeCounts[r.type] || 0) + 1);
+                if (trendChart) trendChart.destroy(); if (typeChart) typeChart.destroy();
+                if (window.Chart) {
+                    trendChart = new Chart($('#trendChart'), { type: 'line', data: { labels: dates, datasets: [{ label: 'Reports', data: counts, borderColor: '#4a6fa5', backgroundColor: '#4a6fa522', fill: true, tension: .35, pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+                    const labels = Object.keys(typeCounts); typeChart = new Chart($('#typeChart'), { type: 'doughnut', data: { labels: labels.length ? labels : ['No reports yet'], datasets: [{ data: labels.length ? Object.values(typeCounts) : [1], backgroundColor: ['#4a6fa5', '#6bcb77', '#a78bfa', '#f59e0b', '#ec8b8b', '#65b8c5', '#8ba3bb'], borderWidth: 2, borderColor: getComputedStyle(document.body).getPropertyValue('--surface') || '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 13 } } } } });
+                }
+            }
+            async function renderDashboard() {
+                try {
+                    const [reports, stats] = await Promise.all([apiFetch('/reports'), apiFetch('/stats')]);
+                    cachedReports = Array.isArray(reports) ? reports : [];
+                    $('#statTotal').textContent = stats.total ?? cachedReports.length;
+                    $('#statPending').textContent = stats.pending ?? 0;
+                    $('#statCritical').textContent = stats.critical ?? 0;
+                    $('#statResolved').textContent = stats.resolved ?? 0;
+                    renderDashboardFromCache();
+                } catch (err) {
+                    $('#reportsTable').innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">${safeText(err.message)}</td></tr>`;
+                }
+            }
+            $('#dashboardSearch').addEventListener('input', () => renderDashboardFromCache());
+            document.addEventListener('change', async e => {
+                const sel = e.target.closest('[data-status-code]');
+                if (!sel) return;
+                const code = sel.dataset.statusCode;
+                sel.disabled = true;
+                try {
+                    await apiFetch('/reports/' + encodeURIComponent(code) + '/status', {
+                        method: 'PATCH',
+                        body: JSON.stringify({ status: sel.value })
+                    });
+                    await renderDashboard();
+                    notify('Status updated in database.');
+                } catch (err) {
+                    notify(err.message || 'Could not update status.');
+                    await renderDashboard();
+                }
+            });
+            document.addEventListener('click', e => { const b = e.target.closest('[data-view-code]'); if (b) { $('#trackingInput').value = b.dataset.viewCode; goPage('track'); renderTracking(b.dataset.viewCode) } });
+            $('#exportReports').addEventListener('click', async () => {
+                let rows = cachedReports;
+                try { rows = await apiFetch('/reports'); cachedReports = rows; } catch (err) { notify(err.message); return }
+                if (!rows.length) { notify('There are no reports to export.'); return }
+                const cols = ['code', 'title', 'type', 'severity', 'status', 'school', 'location', 'created_at'];
+                const csv = [cols.join(','), ...rows.map(r => cols.map(k => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','))].join('\r\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+                a.href = url; a.download = 'safeschool-reports.csv'; a.click(); URL.revokeObjectURL(url); notify('CSV exported.');
+            });
+            $('#clearDemo').addEventListener('click', async () => {
+                if (!confirm('Delete all reports stored in the database? This cannot be undone.')) return;
+                try {
+                    await apiFetch('/reports', { method: 'DELETE' });
+                    await renderDashboard();
+                    notify('All reports cleared from database.');
+                } catch (err) {
+                    notify(err.message || 'Could not clear reports.');
+                }
+            });
+            $('#loginForm').addEventListener('submit', e => { e.preventDefault(); if (!e.target.reportValidity()) return; goPage('dashboard'); notify('Demo portal opened. This is not real authentication.') });
+            $('#resourceSearch').addEventListener('input', filterResources); $('#resourceFilter').addEventListener('change', filterResources);
+            function filterResources() { const q = $('#resourceSearch').value.toLowerCase(), cat = $('#resourceFilter').value; let count = 0; $$('.resource-card').forEach(card => { const visible = card.textContent.toLowerCase().includes(q) && (cat === 'all' || card.dataset.category === cat); card.classList.toggle('d-none', !visible); if (visible) count++ }); $('#noResources').classList.toggle('d-none', count > 0) }
+            $('#themeToggle').addEventListener('click', () => { document.body.classList.toggle('dark-mode'); const dark = document.body.classList.contains('dark-mode'); $('#themeToggle').innerHTML = dark ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon-stars"></i>'; $('#themeToggle').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); try { localStorage.setItem('safeschool_theme', dark ? 'dark' : 'light') } catch (e) { } });
+            try { if (localStorage.getItem('safeschool_theme') === 'dark') { $('#themeToggle').click() } } catch (e) { }
+            $('#quickExit').addEventListener('click', () => { try { history.replaceState(null, '', location.pathname) } catch (e) { } window.location.replace('https://www.google.com/'); });
+            // Demo-only autosave: unsent form draft is kept in sessionStorage until submitted.
+            setInterval(() => { if ($('#page-report').classList.contains('active')) saveDraft() }, 10000);
+            // Native browser validation styling
+            $$('input,select,textarea').forEach(el => el.addEventListener('input', () => { if (el.classList.contains('is-invalid') && el.checkValidity()) el.classList.remove('is-invalid') }));
+            // Home nav is the default. Make navigation accessible by keyboard and avoid hash jumps.
+        })();
+    </script>
+</body>
+
+</html>
